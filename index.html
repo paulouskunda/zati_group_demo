@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zati Group of Companies</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, sans-serif; background: #f4f4f2; color: #222; }
+
+  .nav { background: #0f2348; padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; height: 60px; position: sticky; top: 0; z-index: 100; }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo-icon { width: 32px; height: 32px; background: #c89b2a; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-weight: 500; font-size: 13px; color: #fff; }
+  .nav-logo-text { font-size: 15px; font-weight: 500; color: #fff; letter-spacing: 0.3px; }
+  .nav-links { display: flex; gap: 1.5rem; }
+  .nav-links a { font-size: 13px; color: rgba(255,255,255,0.75); text-decoration: none; cursor: pointer; transition: color 0.15s; }
+  .nav-links a:hover, .nav-links a.active { color: #c89b2a; }
+  .nav-cta { background: #c89b2a; color: #fff; border: none; padding: 8px 18px; border-radius: 4px; font-size: 13px; font-weight: 500; cursor: pointer; }
+
+  .hero { background: #0f2348; padding: 5rem 2rem 4rem; text-align: center; }
+  .hero-badge { display: inline-block; background: rgba(200,155,42,0.2); border: 1px solid rgba(200,155,42,0.4); color: #e8b84b; font-size: 12px; padding: 4px 14px; border-radius: 20px; margin-bottom: 1.25rem; }
+  .hero h1 { font-size: 36px; font-weight: 500; color: #fff; line-height: 1.25; max-width: 600px; margin: 0 auto 1rem; }
+  .hero h1 span { color: #c89b2a; }
+  .hero p { font-size: 15px; color: rgba(255,255,255,0.7); max-width: 520px; margin: 0 auto 2rem; line-height: 1.7; }
+  .hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { background: #c89b2a; color: #fff; border: none; padding: 12px 28px; border-radius: 4px; font-size: 14px; font-weight: 500; cursor: pointer; }
+  .btn-outline { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 12px 28px; border-radius: 4px; font-size: 14px; cursor: pointer; }
+  .hero-stats { display: flex; gap: 2.5rem; justify-content: center; margin-top: 3rem; flex-wrap: wrap; }
+  .stat { text-align: center; }
+  .stat-num { font-size: 26px; font-weight: 500; color: #c89b2a; }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 2px; }
+
+  section { padding: 3.5rem 2rem; max-width: 900px; margin: 0 auto; }
+  .section-tag { font-size: 12px; color: #c89b2a; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+  .section-title { font-size: 26px; font-weight: 500; color: #222; margin-bottom: 0.75rem; }
+  .section-sub { font-size: 14px; color: #666; line-height: 1.7; max-width: 560px; }
+
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .service-card { background: #fff; border: 0.5px solid #ddd; border-radius: 12px; padding: 1.25rem; cursor: pointer; transition: border-color 0.15s, transform 0.15s; }
+  .service-card:hover { border-color: #c89b2a; transform: translateY(-2px); }
+  .service-card.active { border: 1.5px solid #c89b2a; }
+  .service-icon { width: 40px; height: 40px; border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 0.75rem; }
+  .icon-crane { background: #e6f1fb; }
+  .icon-logistics { background: #eaf3de; }
+  .icon-trade { background: #faeeda; }
+  .icon-consult { background: #eeedfe; }
+  .service-title { font-size: 14px; font-weight: 500; color: #222; margin-bottom: 4px; }
+  .service-desc { font-size: 12px; color: #666; line-height: 1.6; }
+
+  .service-detail { background: #fff; border: 0.5px solid #ddd; border-radius: 12px; padding: 1.5rem; margin-top: 1.25rem; display: none; }
+  .service-detail.visible { display: block; }
+  .detail-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+  .detail-item { display: flex; align-items: flex-start; gap: 8px; }
+  .dot { width: 6px; height: 6px; background: #c89b2a; border-radius: 50%; margin-top: 7px; flex-shrink: 0; }
+  .detail-item span { font-size: 13px; color: #555; line-height: 1.5; }
+  .detail-cta { margin-top: 1rem; display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  .tag { background: #f4f4f2; border: 0.5px solid #ddd; border-radius: 20px; padding: 4px 12px; font-size: 11px; color: #666; }
+
+  .why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 2rem; }
+  .why-card { border-left: 3px solid #c89b2a; padding: 1rem 1.25rem; background: #fff; border-radius: 0 8px 8px 0; border-top: 0.5px solid #ddd; border-right: 0.5px solid #ddd; border-bottom: 0.5px solid #ddd; }
+  .why-title { font-size: 13px; font-weight: 500; color: #222; margin-bottom: 4px; }
+  .why-text { font-size: 12px; color: #666; line-height: 1.6; }
+
+  .enquiry-panel { background: #0f2348; border-radius: 12px; padding: 2rem; margin-top: 2rem; }
+  .enquiry-panel h3 { font-size: 18px; font-weight: 500; color: #fff; margin-bottom: 0.5rem; }
+  .enquiry-panel p { font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 1.25rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 0.75rem; }
+  .form-group { display: flex; flex-direction: column; gap: 4px; }
+  .form-group label { font-size: 12px; color: rgba(255,255,255,0.6); }
+  .form-group input, .form-group select, .form-group textarea { background: rgba(255,255,255,0.08); border: 0.5px solid rgba(255,255,255,0.2); border-radius: 4px; padding: 8px 12px; font-size: 13px; color: #fff; outline: none; font-family: Arial, sans-serif; }
+  .form-group select option { background: #0f2348; color: #fff; }
+  .form-group textarea { resize: none; height: 72px; }
+  .form-submit { background: #c89b2a; color: #fff; border: none; padding: 10px 24px; border-radius: 4px; font-size: 13px; font-weight: 500; cursor: pointer; margin-top: 0.25rem; }
+
+  .divider { height: 0.5px; background: #e0e0e0; max-width: 900px; margin: 0 auto; }
+
+  .footer-bar { background: #0a1830; padding: 1.5rem 2rem; text-align: center; }
+  .footer-bar p { font-size: 12px; color: rgba(255,255,255,0.35); }
+  .footer-bar span { color: rgba(200,155,42,0.7); }
+
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .hero h1 { font-size: 26px; }
+    .form-row { grid-template-columns: 1fr; }
+    .detail-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-logo">
+    <div class="nav-logo-icon">ZG</div>
+    <div class="nav-logo-text">ZATI Group</div>
+  </div>
+  <div class="nav-links">
+    <a class="active" href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Services</a>
+    <a href="#">Projects</a>
+    <a href="#">Contact</a>
+  </div>
+  <button class="nav-cta">Get a quote</button>
+</nav>
+
+<div class="hero">
+  <div class="hero-badge">Zambia's industrial partner</div>
+  <h1>Heavy equipment. Global trade.<br><span>Built for the SADC region.</span></h1>
+  <p>Zati Group delivers crane hire, transport &amp; logistics, commodity trade, and consultancy services across Zambia and the wider SADC region.</p>
+  <div class="hero-btns">
+    <button class="btn-primary">Explore our services</button>
+    <button class="btn-outline">View projects</button>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">50T</div><div class="stat-label">Max crane capacity</div></div>
+    <div class="stat"><div class="stat-num">SADC+</div><div class="stat-label">Logistics coverage</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Core divisions</div></div>
+    <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Support available</div></div>
+  </div>
+</div>
+
+<section>
+  <div class="section-tag">What we do</div>
+  <div class="section-title">Our services</div>
+  <div class="section-sub">Four specialist divisions, one trusted partner for infrastructure, mining, and development projects.</div>
+  <div class="services-grid">
+    <div class="service-card active" onclick="showDetail('crane', this)">
+      <div class="service-icon icon-crane">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#185fa5" stroke-width="1.8"><path d="M2 20h20M4 20V10l8-6 8 6v10"/><rect x="9" y="14" width="6" height="6"/></svg>
+      </div>
+      <div class="service-title">Plant hire &amp; cranes</div>
+      <div class="service-desc">Mobile and truck-mounted cranes, excavators, dozers, graders, and tippers for hire.</div>
+    </div>
+    <div class="service-card" onclick="showDetail('logistics', this)">
+      <div class="service-icon icon-logistics">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b6d11" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 5v4h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      </div>
+      <div class="service-title">Transport &amp; logistics</div>
+      <div class="service-desc">Bulk cargo, emergency logistics, and last-mile distribution across the SADC region.</div>
+    </div>
+    <div class="service-card" onclick="showDetail('trade', this)">
+      <div class="service-icon icon-trade">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ba7517" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="service-title">Commodity trade</div>
+      <div class="service-desc">Global sourcing, supply, and trade across a range of key industrial commodities.</div>
+    </div>
+    <div class="service-card" onclick="showDetail('consult', this)">
+      <div class="service-icon icon-consult">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#534ab7" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+      </div>
+      <div class="service-title">Consultancy</div>
+      <div class="service-desc">Expert advisory in logistics, plant, and the water-food-energy nexus.</div>
+    </div>
+  </div>
+
+  <div class="service-detail visible" id="detail-crane">
+    <div style="font-size:15px;font-weight:500;color:#222;margin-bottom:0.75rem;">Plant hire &amp; crane services</div>
+    <div style="font-size:13px;color:#555;line-height:1.7;margin-bottom:1rem;">We operate an extensive, well-maintained fleet of mobile and truck-mounted (self-loading) cranes from 2T to 50T, plus excavators, dozers, graders, and tippers. All equipment is fully certified, with qualified operators and riggers available.</div>
+    <div class="detail-grid">
+      <div class="detail-item"><div class="dot"></div><span>Mobile &amp; truck-mounted cranes (2T–50T)</span></div>
+      <div class="detail-item"><div class="dot"></div><span>Excavators, dozers &amp; graders</span></div>
+      <div class="detail-item"><div class="dot"></div><span>Wet and dry hire packages</span></div>
+      <div class="detail-item"><div class="dot"></div><span>Short-term &amp; long-term hire</span></div>
+      <div class="detail-item"><div class="dot"></div><span>Certified operators &amp; riggers</span></div>
+      <div class="detail-item"><div class="dot"></div><span>Mining &amp; infrastructure projects</span></div>
+    </div>
+    <div class="detail-cta">
+      <div class="tag">Mining</div><div class="tag">Infrastructure</div><div class="tag">Construction</div><div class="tag">Development projects</div>
+    </div>
+  </div>
+
+  <div class="service-detail" id="detail-logistics">
+    <div style="font-size:15px;font-weight:500;color:#222;margin-bottom:0.75rem;">Transport &amp; logistics</div>
+    <div style="font-size:13px;color:#555;line-height:1.7;margin-bottom:1rem;">We execute long and short-term transport and logistics projects across the SADC region — from bulk cargo transportation and emergency logistics to last-mile product distribution. Our expertise ensures timely, efficient delivery.</div>
+    <div class="detail-grid">
+      <div class="detail-item"><div class="dot"></div><span>Bulk cargo transport</span></div>
+      <div class="detail-item"><div class="dot"></div><span>Emergency logistics</span></div>
+      <div class="detail-item"><div class="dot"></div><span>Last-mile distribution</span></div>
+      <div class="detail-item"><div class="dot"></div><span>SADC region coverage and beyond</span></div>
+      <div class="detail-item"><div class="dot"></div><span>Experienced logistics team</span></div>
+      <div class="detail-item"><div class="dot"></div><span>Cross-border freight solutions</span></div>
+    </div>
+    <div class="detail-cta">
+      <div class="tag">Zambia</div><div class="tag">SADC</div><div class="tag">Bulk cargo</div><div class="tag">Emergency freight</div>
+    </div>
+  </div>
+
+  <div class="service-detail" id="detail-trade">
+    <div style="font-size:15px;font-weight:500;color:#222;margin-bottom:0.75rem;">Commodity trade</div>
+    <div style="font-size:13px;color:#555;line-height:1.7;margin-bottom:1rem;">Zati Group is active in the global trade of key industrial and agricultural commodities. We connect buyers and suppliers across international markets, providing reliable sourcing and supply chain solutions.</div>
+    <div class="detail-grid">
+      <div class="detail-item"><div class="dot"></div><span>Global commodity sourcing</span></div>
+      <div class="detail-item"><div class="dot"></div><span>Buyer &amp; supplier matching</span></div>
+      <div class="detail-item"><div class="dot"></div><span>Trade documentation support</span></div>
+      <div class="detail-item"><div class="dot"></div><span>Industrial &amp; agricultural commodities</span></div>
+      <div class="detail-item"><div class="dot"></div><span>International trade compliance</span></div>
+      <div class="detail-item"><div class="dot"></div><span>African market expertise</span></div>
+    </div>
+    <div class="detail-cta">
+      <div class="tag">Global trade</div><div class="tag">Africa</div><div class="tag">Industrial</div><div class="tag">Agricultural</div>
+    </div>
+  </div>
+
+  <div class="service-detail" id="detail-consult">
+    <div style="font-size:15px;font-weight:500;color:#222;margin-bottom:0.75rem;">Consultancy</div>
+    <div style="font-size:13px;color:#555;line-height:1.7;margin-bottom:1rem;">Our consultancy division provides expert advisory services across logistics, plant hire, and the water-food-energy nexus. We offer tailored solutions focused on sustainable outcomes for infrastructure and development projects.</div>
+    <div class="detail-grid">
+      <div class="detail-item"><div class="dot"></div><span>Water-food-energy nexus advisory</span></div>
+      <div class="detail-item"><div class="dot"></div><span>Logistics strategy &amp; optimisation</span></div>
+      <div class="detail-item"><div class="dot"></div><span>Plant hire project planning</span></div>
+      <div class="detail-item"><div class="dot"></div><span>Sustainable development focus</span></div>
+      <div class="detail-item"><div class="dot"></div><span>Industrial water &amp; energy projects</span></div>
+      <div class="detail-item"><div class="dot"></div><span>Food production infrastructure</span></div>
+    </div>
+    <div class="detail-cta">
+      <div class="tag">Water</div><div class="tag">Energy</div><div class="tag">Food systems</div><div class="tag">Sustainability</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="section-tag">Why Zati Group</div>
+  <div class="section-title">What sets us apart</div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-title">Certified fleet &amp; operators</div>
+      <div class="why-text">Fully certified cranes, construction equipment, and qualified operators — ensuring safety and uptime on every project.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-title">Regional presence</div>
+      <div class="why-text">Deep operational roots in Zambia with active logistics coverage across the SADC region and beyond.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-title">Flexible hire packages</div>
+      <div class="why-text">Short-term, long-term, wet hire, and dry hire options tailored to project requirements and budgets.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-title">Responsive support</div>
+      <div class="why-text">A dedicated support team focused on minimising downtime and keeping your project on schedule.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section>
+  <div class="section-tag">Work with us</div>
+  <div class="section-title">Request a quote</div>
+  <div class="section-sub">Tell us about your project and we'll get back to you within 24 hours.</div>
+  <div class="enquiry-panel">
+    <h3>Project enquiry</h3>
+    <p>Fill in your details and a member of our team will be in touch shortly.</p>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full name</label>
+        <input type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Company</label>
+        <input type="text" placeholder="Company name">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Email address</label>
+        <input type="email" placeholder="you@company.com">
+      </div>
+      <div class="form-group">
+        <label>Service required</label>
+        <select>
+          <option>Plant hire &amp; cranes</option>
+          <option>Transport &amp; logistics</option>
+          <option>Commodity trade</option>
+          <option>Consultancy</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group" style="margin-bottom:0.75rem;">
+      <label>Project details</label>
+      <textarea placeholder="Describe your project, timeline, and requirements..."></textarea>
+    </div>
+    <button class="form-submit">Submit enquiry</button>
+  </div>
+</section>
+
+<div class="footer-bar">
+  <p>© 2026 <span>Zati Group of Companies</span> &nbsp;·&nbsp; admin@zatigroup.com &nbsp;·&nbsp; (+260) 973-257-878 &nbsp;·&nbsp; Zambia</p>
+</div>
+
+<script>
+  function showDetail(id, card) {
+    document.querySelectorAll('.service-card').forEach(function(c) { c.classList.remove('active'); });
+    document.querySelectorAll('.service-detail').forEach(function(d) { d.classList.remove('visible'); d.style.display = 'none'; });
+    card.classList.add('active');
+    var det = document.getElementById('detail-' + id);
+    if (det) { det.style.display = 'block'; det.classList.add('visible'); }
+  }
+  document.querySelectorAll('.service-detail').forEach(function(d) {
+    if (!d.classList.contains('visible')) d.style.display = 'none';
+  });
+</script>
+
+</body>
+</html>
